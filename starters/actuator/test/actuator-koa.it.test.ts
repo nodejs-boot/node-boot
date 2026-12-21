@@ -74,15 +74,6 @@ describe("@nodeboot/starter-actuator - Koa server adapter", () => {
         assert.equal(response.status, 200);
     });
 
-    test("exposes /actuator/config with application config", async () => {
-        const response = await http.get("/actuator/config");
-
-        assert.equal(response.status, 200);
-        assert.ok(typeof response.data === "object");
-        assert.equal(response.data.app?.name, "starter-actuator-koa-test");
-        assert.equal(response.data.custom?.framework, "koa");
-    });
-
     test("exposes /actuator/memory with process memory usage", async () => {
         const response = await http.get("/actuator/memory");
 

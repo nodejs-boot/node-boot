@@ -5,7 +5,6 @@ import {GitService} from "../service/GitService";
 import {MetricsContext} from "../types";
 import {MetadataService} from "../service/MetadataService";
 import {FastifyActuatorAdapter} from "./FastifyActuatorAdapter";
-import {ConfigService} from "@nodeboot/config";
 import {KoaActuatorAdapter} from "./KoaActuatorAdapter";
 import {Logger} from "winston";
 import {HttpActuatorAdapter} from "./HttpActuatorAdapter";
@@ -63,7 +62,6 @@ export class DefaultActuatorAdapter implements ActuatorAdapter {
 
         const context = this.setupMetrics(options);
         const metadataService = new MetadataService();
-        const configService = iocContainer.get(ConfigService);
         const infoService = iocContainer.get(CoreInfoService);
         const logger = iocContainer.get(Logger);
         const healthService = iocContainer.get(HealthService);
@@ -75,7 +73,6 @@ export class DefaultActuatorAdapter implements ActuatorAdapter {
                     context,
                     this.gitService,
                     metadataService,
-                    configService,
                     infoService,
                     healthService,
                 );
@@ -85,7 +82,6 @@ export class DefaultActuatorAdapter implements ActuatorAdapter {
                     context,
                     this.gitService,
                     metadataService,
-                    configService,
                     infoService,
                     healthService,
                 );
@@ -95,7 +91,6 @@ export class DefaultActuatorAdapter implements ActuatorAdapter {
                     context,
                     this.gitService,
                     metadataService,
-                    configService,
                     infoService,
                     healthService,
                 );
@@ -105,7 +100,6 @@ export class DefaultActuatorAdapter implements ActuatorAdapter {
                     context,
                     this.gitService,
                     metadataService,
-                    configService,
                     infoService,
                     healthService,
                 );
@@ -115,7 +109,6 @@ export class DefaultActuatorAdapter implements ActuatorAdapter {
                     context,
                     this.gitService,
                     metadataService,
-                    configService,
                     infoService,
                     healthService,
                 );

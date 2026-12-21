@@ -33,8 +33,8 @@ interceptors and middlewares — with zero manual route wiring.
 
 -   Node.js 18+
 -   A Node-Boot application using one of the supported servers: Express, Fastify, Koa, or native HTTP
--   The actuator resolves core services (`ConfigService`,
-    `CoreInfoService`, `HealthService`, `Logger`) from the DI container and **throws at bootstrap** if it's missing
+-   The actuator resolves core services (`CoreInfoService`,
+    `HealthService`, `Logger`) from the DI container and **throws at bootstrap** if it's missing
 
 ### Install the Starter
 
@@ -101,7 +101,6 @@ curl http://localhost:3000/actuator/prometheus
 | `GET /actuator`                  | Lists all available actuator endpoints.                                                          |
 | `GET /actuator/info`             | Runtime info: hostname, Node version, load average, uptime, active profiles, build info.         |
 | `GET /actuator/git`              | Git branch/commit metadata, read from a `git.properties` file (see below).                       |
-| `GET /actuator/config`           | The fully resolved application configuration (see ⚠️ security note below).                       |
 | `GET /actuator/memory`           | Memory diagnostics: `os.freemem/totalmem`, `process.memoryUsage()`, V8 heap statistics.          |
 | `GET /actuator/metrics`          | All registered Prometheus metrics, as JSON.                                                      |
 | `GET /actuator/prometheus`       | All registered Prometheus metrics, in Prometheus text exposition format.                         |
@@ -183,10 +182,10 @@ Node-Boot itself does not generate this file — since there's no Node.js equiva
 
 If `git.properties` is missing, `/actuator/git` simply returns `undefined`/an empty body instead of failing.
 
-## ⚠️ Security Note on `/actuator/config`
+## ⚠️ Security Note
 
-`/actuator/config` returns your **entire resolved configuration tree**, including any secrets interpolated from
-environment variables at load time. Treat all `/actuator/*` endpoints as internal/operational surface: put them
+The actuator deliberately has no endpoint that returns the resolved configuration: it would expose secrets interpolated
+from environment variables. Even so, treat all `/actuator/*` endpoints as internal/operational surface: put them
 behind network-level restrictions (VPC, internal load balancer, sidecar auth) or a reverse-proxy rule, rather than
 exposing them on the public internet alongside your API.
 

@@ -74,15 +74,6 @@ describe("@nodeboot/starter-actuator - Express server adapter", () => {
         assert.equal(response.status, 200);
     });
 
-    test("exposes /actuator/config with application config", async () => {
-        const response = await http.get("/actuator/config");
-
-        assert.equal(response.status, 200);
-        assert.ok(typeof response.data === "object");
-        assert.equal(response.data.app?.name, "starter-actuator-express-test");
-        assert.equal(response.data.custom?.featureFlag, true);
-    });
-
     test("exposes /actuator/memory with process memory usage", async () => {
         const response = await http.get("/actuator/memory");
 

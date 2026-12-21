@@ -2,7 +2,6 @@ import {ActuatorAdapter, ActuatorOptions, CoreInfoService, HealthService} from "
 import {GitService} from "../service/GitService";
 import {MetricsContext} from "../types";
 import {MetadataService} from "../service/MetadataService";
-import {ConfigService} from "@nodeboot/config";
 import Koa from "koa";
 import Router from "@koa/router";
 
@@ -11,7 +10,6 @@ export class KoaActuatorAdapter implements ActuatorAdapter {
         private readonly context: MetricsContext,
         private readonly gitService: GitService,
         private readonly metadataService: MetadataService,
-        private readonly configService: ConfigService,
         private readonly infoService: CoreInfoService,
         private readonly healthService: HealthService,
     ) {}
@@ -56,11 +54,6 @@ export class KoaActuatorAdapter implements ActuatorAdapter {
             const gitInfo = await this.gitService.getGit("simple");
             ctx.status = 200;
             ctx.body = gitInfo ?? {};
-        });
-
-        router.get("/actuator/config", async ctx => {
-            ctx.status = 200;
-            ctx.body = this.configService?.get() ?? {};
         });
 
         router.get("/actuator/memory", async ctx => {

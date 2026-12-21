@@ -42,7 +42,6 @@ export class MetadataService {
                 "/actuator/info",
                 "/actuator/health",
                 "/actuator/git",
-                "/actuator/config",
                 "/actuator/memory",
                 "/actuator/metrics",
                 "/actuator/prometheus",
