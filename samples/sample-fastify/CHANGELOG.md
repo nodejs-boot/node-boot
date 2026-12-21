@@ -1,5 +1,12 @@
 # @nodeboot/fastify-sample
 
+## 2.3.5
+
+### Patch Changes
+
+-   Updated dependencies
+    -   @nodeboot/starter-actuator@1.10.0
+
 ## 2.3.4
 
 ### Patch Changes

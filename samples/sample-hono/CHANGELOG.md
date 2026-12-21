@@ -1,5 +1,12 @@
 # @nodeboot/hono-sample
 
+## 1.0.5
+
+### Patch Changes
+
+-   Updated dependencies
+    -   @nodeboot/starter-actuator@1.10.0
+
 ## 1.0.4
 
 ### Patch Changes

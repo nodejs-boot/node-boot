@@ -1,5 +1,11 @@
 # @nodeboot/starter-aws
 
+## 1.7.2
+
+### Patch Changes
+
+-   ebe254b: The AWS clients no longer print `[object Object]`. The SDK logs one object per command (every SQS poll, every publish), and it was handed the application logger as is, whose console format prints a non-string message as `[object Object]` at `info`. The SDK now gets an adapter that writes those command logs as JSON at `debug`; its warnings and errors keep their level.
+
 ## 1.7.1
 
 ### Patch Changes

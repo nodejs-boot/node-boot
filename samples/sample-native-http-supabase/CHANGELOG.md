@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.4
+
+### Patch Changes
+
+-   Updated dependencies
+    -   @nodeboot/starter-actuator@1.10.0
+
 ## 1.4.3
 
 ### Patch Changes
