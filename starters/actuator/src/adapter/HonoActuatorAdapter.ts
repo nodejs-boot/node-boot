@@ -2,7 +2,6 @@ import {ActuatorAdapter, ActuatorOptions, CoreInfoService, HealthService} from "
 import {GitService} from "../service/GitService";
 import {MetricsContext} from "../types";
 import {MetadataService} from "../service/MetadataService";
-import {ConfigService} from "@nodeboot/config";
 import {Context, Hono} from "hono";
 
 export class HonoActuatorAdapter implements ActuatorAdapter {
@@ -10,7 +9,6 @@ export class HonoActuatorAdapter implements ActuatorAdapter {
         private readonly context: MetricsContext,
         private readonly gitService: GitService,
         private readonly metadataService: MetadataService,
-        private readonly configService: ConfigService,
         private readonly infoService: CoreInfoService,
         private readonly healthService: HealthService,
     ) {}
@@ -44,8 +42,6 @@ export class HonoActuatorAdapter implements ActuatorAdapter {
         server.get("/actuator/info", async c => c.json(await this.infoService.getInfo(), 200));
 
         server.get("/actuator/git", async c => c.json(await this.gitService.getGit("simple"), 200));
-
-        server.get("/actuator/config", c => c.json(this.configService?.get() ?? {}, 200));
 
         server.get("/actuator/memory", async c => c.json(await this.infoService.getMemory(), 200));
 

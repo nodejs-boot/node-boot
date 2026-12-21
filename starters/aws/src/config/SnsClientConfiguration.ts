@@ -1,6 +1,7 @@
 import {Bean, Configuration} from "@nodeboot/core";
 import {ApplicationContext, BeansContext} from "@nodeboot/context";
 import {AwsCredentialIdentity} from "./types";
+import {sdkLogger} from "./sdkLogger";
 import {AWS_CREDENTIALS_CONFIG_PATH, AWS_SNS_FEATURE} from "../types";
 
 /**
@@ -25,7 +26,7 @@ export class SnsClientConfiguration {
                 );
             }
 
-            const client = new SNSClient({region, credentials, logger});
+            const client = new SNSClient({region, credentials, logger: sdkLogger(logger)});
             iocContainer.set(SNSClient, client);
 
             // Enable AWS SNS feature in the application context

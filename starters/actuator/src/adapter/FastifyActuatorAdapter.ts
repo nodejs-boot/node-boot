@@ -3,14 +3,12 @@ import {GitService} from "../service/GitService";
 import {MetricsContext} from "../types";
 import {MetadataService} from "../service/MetadataService";
 import {FastifyInstance} from "fastify";
-import {ConfigService} from "@nodeboot/config";
 
 export class FastifyActuatorAdapter implements ActuatorAdapter {
     constructor(
         private readonly context: MetricsContext,
         private readonly gitService: GitService,
         private readonly metadataService: MetadataService,
-        private readonly configService: ConfigService,
         private readonly infoService: CoreInfoService,
         private readonly healthService: HealthService,
     ) {}
@@ -72,11 +70,6 @@ export class FastifyActuatorAdapter implements ActuatorAdapter {
                 res.status(200);
                 res.send(data);
             });
-        });
-
-        router.get("/actuator/config", (_, res) => {
-            res.status(200);
-            res.send(this.configService?.get() ?? {});
         });
 
         router.get("/actuator/memory", (_, res) => {

@@ -1,6 +1,7 @@
 import {Bean, Configuration} from "@nodeboot/core";
 import {ApplicationContext, BeansContext} from "@nodeboot/context";
 import {AwsCredentialIdentity} from "./types";
+import {sdkLogger} from "./sdkLogger";
 import {AWS_CREDENTIALS_CONFIG_PATH, AWS_S3_FEATURE} from "../types";
 
 /**
@@ -25,7 +26,7 @@ export class S3ClientConfiguration {
                 );
             }
 
-            const client = new S3Client({region, credentials, logger});
+            const client = new S3Client({region, credentials, logger: sdkLogger(logger)});
             iocContainer.set(S3Client, client);
 
             // Enable AWS S3 feature in the application context

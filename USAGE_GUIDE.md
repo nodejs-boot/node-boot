@@ -1462,21 +1462,20 @@ export class SampleApp implements NodeBootApp {}
 
 Once enabled, the following endpoints are exposed (base path `/actuator`):
 
-| Endpoint                         | Description                                                                                           |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `GET /actuator`                  | Lists all available actuator endpoints.                                                               |
-| `GET /actuator/info`             | Runtime info: hostname, Node version, load average, uptime, active profiles, build info.              |
-| `GET /actuator/git`              | Git branch/commit metadata, read from a `git.properties` file.                                        |
-| `GET /actuator/config`           | The fully resolved application configuration (⚠️ sensitive — see the package README's security note). |
-| `GET /actuator/memory`           | Memory diagnostics: `os.freemem/totalmem`, `process.memoryUsage()`, V8 heap statistics.               |
-| `GET /actuator/metrics`          | All registered Prometheus metrics, as JSON.                                                           |
-| `GET /actuator/prometheus`       | All registered Prometheus metrics, in Prometheus text exposition format.                              |
-| `GET /actuator/controllers`      | Introspection of all registered Node-Boot controllers, routes, and actions.                           |
-| `GET /actuator/interceptors`     | Introspection of all registered interceptors.                                                         |
-| `GET /actuator/middlewares`      | Introspection of all registered middlewares.                                                          |
-| `GET /actuator/health`           | Combined readiness + liveness payload, plus links to the individual endpoints below.                  |
-| `GET /actuator/health/readiness` | `200` once the app (and persistence layer, if enabled) has finished starting; `503` otherwise.        |
-| `GET /actuator/health/liveness`  | Always `200 {"status": "ok"}` while the process is running — suitable for basic liveness probes.      |
+| Endpoint                         | Description                                                                                      |
+| -------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `GET /actuator`                  | Lists all available actuator endpoints.                                                          |
+| `GET /actuator/info`             | Runtime info: hostname, Node version, load average, uptime, active profiles, build info.         |
+| `GET /actuator/git`              | Git branch/commit metadata, read from a `git.properties` file.                                   |
+| `GET /actuator/memory`           | Memory diagnostics: `os.freemem/totalmem`, `process.memoryUsage()`, V8 heap statistics.          |
+| `GET /actuator/metrics`          | All registered Prometheus metrics, as JSON.                                                      |
+| `GET /actuator/prometheus`       | All registered Prometheus metrics, in Prometheus text exposition format.                         |
+| `GET /actuator/controllers`      | Introspection of all registered Node-Boot controllers, routes, and actions.                      |
+| `GET /actuator/interceptors`     | Introspection of all registered interceptors.                                                    |
+| `GET /actuator/middlewares`      | Introspection of all registered middlewares.                                                     |
+| `GET /actuator/health`           | Combined readiness + liveness payload, plus links to the individual endpoints below.             |
+| `GET /actuator/health/readiness` | `200` once the app (and persistence layer, if enabled) has finished starting; `503` otherwise.   |
+| `GET /actuator/health/liveness`  | Always `200 {"status": "ok"}` while the process is running — suitable for basic liveness probes. |
 
 On bootstrap, Node-Boot logs the actuator and Prometheus URLs so you can jump straight to them:
 

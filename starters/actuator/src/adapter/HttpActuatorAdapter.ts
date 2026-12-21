@@ -4,7 +4,6 @@ import {ActuatorAdapter, ActuatorOptions, CoreInfoService, HealthService} from "
 import {GitService} from "../service/GitService";
 import {MetricsContext} from "../types";
 import {MetadataService} from "../service/MetadataService";
-import {ConfigService} from "@nodeboot/config";
 
 export class HttpActuatorAdapter implements ActuatorAdapter {
     private router: any;
@@ -13,7 +12,6 @@ export class HttpActuatorAdapter implements ActuatorAdapter {
         private readonly context: MetricsContext,
         private readonly gitService: GitService,
         private readonly metadataService: MetadataService,
-        private readonly configService: ConfigService,
         private readonly infoService: CoreInfoService,
         private readonly healthService: HealthService,
     ) {}
@@ -86,12 +84,6 @@ export class HttpActuatorAdapter implements ActuatorAdapter {
             const data = await this.gitService.getGit("simple");
             res.writeHead(200, {"Content-Type": "application/json"});
             res.end(JSON.stringify(data));
-        });
-
-        this.router.get("/actuator/config", (_req: IncomingMessage, res: ServerResponse) => {
-            const config = this.configService?.get() ?? {};
-            res.writeHead(200, {"Content-Type": "application/json"});
-            res.end(JSON.stringify(config));
         });
 
         this.router.get("/actuator/memory", async (_req: IncomingMessage, res: ServerResponse) => {

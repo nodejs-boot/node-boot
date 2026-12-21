@@ -1,6 +1,7 @@
 import {Bean, Configuration} from "@nodeboot/core";
 import {ApplicationContext, BeansContext} from "@nodeboot/context";
 import {AwsCredentialIdentity} from "./types";
+import {sdkLogger} from "./sdkLogger";
 import {AWS_CREDENTIALS_CONFIG_PATH, AWS_SQS_FEATURE} from "../types";
 
 /**
@@ -30,7 +31,7 @@ export class SqsClientConfiguration {
             const client = new SQSClient({
                 region,
                 credentials,
-                logger,
+                logger: sdkLogger(logger),
                 useQueueUrlAsEndpoint: false,
                 ...(endpoint ? {endpoint} : {}),
             });

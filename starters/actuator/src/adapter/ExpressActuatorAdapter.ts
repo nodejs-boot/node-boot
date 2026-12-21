@@ -3,7 +3,6 @@ import {Application, Response, Router} from "express";
 import {GitService} from "../service/GitService";
 import {MetricsContext} from "../types";
 import {MetadataService} from "../service/MetadataService";
-import {ConfigService} from "@nodeboot/config";
 
 type ResWithEpoch = Response & {locals: {startEpoch: number}};
 
@@ -12,7 +11,6 @@ export class ExpressActuatorAdapter implements ActuatorAdapter {
         private readonly context: MetricsContext,
         private readonly gitService: GitService,
         private readonly metadataService: MetadataService,
-        private readonly configService: ConfigService,
         private readonly infoService: CoreInfoService,
         private readonly healthService: HealthService,
     ) {}
@@ -53,10 +51,6 @@ export class ExpressActuatorAdapter implements ActuatorAdapter {
 
         router.get("/actuator/git", async (_, res) => {
             this.gitService.getGit("simple").then(data => res.status(200).json(data));
-        });
-
-        router.get("/actuator/config", async (_, res) => {
-            res.status(200).json(this.configService?.get() ?? {});
         });
 
         router.get("/actuator/memory", async (_, res) => {
